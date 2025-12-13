@@ -19,9 +19,10 @@ export function AttractionCard({ attraction }: AttractionCardProps) {
   const { language, t } = useLanguage();
   const config = categoryConfig[attraction.category];
   const Icon = config.icon;
+  const testId = attraction.name.toLowerCase().replace(/\s+/g, '-');
 
   return (
-    <Card className="h-full hover-elevate">
+    <Card className="h-full hover-elevate" data-testid={`card-attraction-${testId}`}>
       <CardContent className="p-5">
         <div className="flex items-start gap-4">
           <div className={`p-3 rounded-lg ${config.color} shrink-0`}>

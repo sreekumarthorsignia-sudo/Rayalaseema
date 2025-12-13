@@ -1,7 +1,6 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
-import { useLocation } from "wouter";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -18,9 +17,8 @@ import { Mail, MapPin, Send, Loader2, MessageSquare, GraduationCap, Compass, Bri
 export default function Contact() {
   const { t } = useLanguage();
   const { toast } = useToast();
-  const [location] = useLocation();
   
-  const searchParams = new URLSearchParams(location.split('?')[1] || '');
+  const searchParams = new URLSearchParams(window.location.search);
   const defaultType = searchParams.get('type') || 'general';
   
   const form = useForm<InsertContactInquiry>({
@@ -207,6 +205,7 @@ export default function Contact() {
                       <a
                         href="mailto:info@rayalaseema.info"
                         className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                        data-testid="link-contact-email"
                       >
                         info@rayalaseema.info
                       </a>

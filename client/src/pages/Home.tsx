@@ -42,14 +42,14 @@ export default function Home() {
           </p>
           
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <Link href="/districts">
-              <Button size="lg" className="gap-2 backdrop-blur-sm">
+            <Link href="/districts" data-testid="link-hero-districts">
+              <Button size="lg" className="gap-2 backdrop-blur-sm" data-testid="button-explore-districts">
                 <MapPin className="h-4 w-4" />
                 {t("Explore Districts", "జిల్లాలను అన్వేషించండి")}
               </Button>
             </Link>
-            <Link href="/learn">
-              <Button size="lg" variant="outline" className="gap-2 bg-white/10 text-white border-white/30 backdrop-blur-sm">
+            <Link href="/learn" data-testid="link-hero-learn">
+              <Button size="lg" variant="outline" className="gap-2 bg-white/10 text-white border-white/30 backdrop-blur-sm" data-testid="button-free-learning">
                 <BookOpen className="h-4 w-4" />
                 {t("Free Learning", "ఉచిత అభ్యాసం")}
               </Button>
@@ -219,8 +219,8 @@ export default function Home() {
           </div>
           
           <div className="text-center mt-8">
-            <Link href="/tourism">
-              <Button variant="outline" className="gap-2">
+            <Link href="/tourism" data-testid="link-tourism-guide">
+              <Button variant="outline" className="gap-2" data-testid="button-view-tourism">
                 {t("View Tourism Guide", "పర్యాటక గైడ్ చూడండి")}
                 <ArrowRight className="h-4 w-4" />
               </Button>
@@ -243,8 +243,8 @@ export default function Home() {
               "మేము కస్టమ్ వెబ్‌సైట్ మరియు యాప్ అభివృద్ధి సేవలను అందిస్తాము. మీరు వ్యాపారం లేదా NGO అయినా, మీ డిజిటల్ విజన్‌ను జీవితంలోకి తీసుకురావడంలో మేము సహాయపడగలము."
             )}
           </p>
-          <Link href="/services">
-            <Button size="lg" variant="secondary" className="gap-2">
+          <Link href="/services" data-testid="link-services-cta">
+            <Button size="lg" variant="secondary" className="gap-2" data-testid="button-view-services">
               {t("View Our Services", "మా సేవలను చూడండి")}
               <ArrowRight className="h-4 w-4" />
             </Button>

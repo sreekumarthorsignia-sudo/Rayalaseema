@@ -173,8 +173,8 @@ export default function Tourism() {
               "మేము సందర్శకులందరినీ స్థానిక ఆచారాలను గౌరవించమని, వారసత్వ ప్రదేశాలను సంరక్షించమని మరియు స్థానిక సమాజాలకు మద్దతు ఇవ్వమని ప్రోత్సహిస్తాము. దేవాలయాలను సందర్శించేటప్పుడు, దయచేసి దుస్తుల నియమాలను పాటించండి మరియు ప్రార్థనల సమయంలో నిశ్శబ్దంగా ఉండండి."
             )}
           </p>
-          <Link href="/contact">
-            <Button className="gap-2">
+          <Link href="/contact" data-testid="link-tourism-contact">
+            <Button className="gap-2" data-testid="button-tourism-contact">
               {t("Have Questions? Contact Us", "ప్రశ్నలు ఉన్నాయా? మమ్మల్ని సంప్రదించండి")}
               <ArrowRight className="h-4 w-4" />
             </Button>

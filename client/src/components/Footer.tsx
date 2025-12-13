@@ -46,6 +46,7 @@ export function Footer() {
                   <Link
                     href={district.href}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    data-testid={`link-footer-${district.name.toLowerCase()}`}
                   >
                     {t(district.name, district.nameTe)}
                   </Link>
@@ -69,6 +70,7 @@ export function Footer() {
                   <Link
                     href={link.href}
                     className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                    data-testid={`link-footer-${link.name.toLowerCase().replace(/\s+/g, '-')}`}
                   >
                     {t(link.name, link.nameTe)}
                   </Link>
@@ -93,6 +95,7 @@ export function Footer() {
                 <a
                   href="mailto:info@rayalaseema.info"
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  data-testid="link-footer-email"
                 >
                   info@rayalaseema.info
                 </a>

@@ -20,7 +20,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
   const Icon = serviceIcons[service.id] || Globe;
 
   return (
-    <Card className="h-full hover-elevate">
+    <Card className="h-full hover-elevate" data-testid={`card-service-${service.id}`}>
       <CardHeader className="pb-4">
         <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
           <Icon className="h-6 w-6 text-primary" />
@@ -41,8 +41,8 @@ export function ServiceCard({ service }: ServiceCardProps) {
             </li>
           ))}
         </ul>
-        <Link href="/contact?type=service">
-          <Button variant="outline" className="w-full gap-2 mt-4">
+        <Link href="/contact?type=service" data-testid={`link-quote-${service.id}`}>
+          <Button variant="outline" className="w-full gap-2 mt-4" data-testid={`button-quote-${service.id}`}>
             {t("Request Quote", "కోట్ కోరండి")}
             <ArrowRight className="h-4 w-4" />
           </Button>

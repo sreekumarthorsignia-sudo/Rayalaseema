@@ -56,15 +56,15 @@ export default function DistrictDetail() {
         
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pb-12 w-full">
           <nav className="flex items-center gap-2 text-white/80 text-sm mb-4" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-white transition-colors">
+            <Link href="/" className="hover:text-white transition-colors" data-testid="link-breadcrumb-home">
               {t("Home", "హోమ్")}
             </Link>
             <span>/</span>
-            <Link href="/districts" className="hover:text-white transition-colors">
+            <Link href="/districts" className="hover:text-white transition-colors" data-testid="link-breadcrumb-districts">
               {t("Districts", "జిల్లాలు")}
             </Link>
             <span>/</span>
-            <span className="text-white">{language === "te" ? district.nameTelugu : district.name}</span>
+            <span className="text-white" data-testid="text-breadcrumb-current">{language === "te" ? district.nameTelugu : district.name}</span>
           </nav>
           
           <div className="flex items-center gap-2 mb-3">
@@ -157,8 +157,8 @@ export default function DistrictDetail() {
           )}
 
           <div className="flex justify-center pt-8">
-            <Link href="/districts">
-              <Button variant="outline" className="gap-2">
+            <Link href="/districts" data-testid="link-back-districts">
+              <Button variant="outline" className="gap-2" data-testid="button-back-districts">
                 <ChevronLeft className="h-4 w-4" />
                 {t("Back to All Districts", "అన్ని జిల్లాలకు తిరిగి వెళ్ళండి")}
               </Button>

@@ -112,8 +112,8 @@ export default function Services() {
                   "మీ అవసరాల గురించి మాకు చెప్పండి మరియు మేము అనుకూలీకరించిన ప్రతిపాదనతో మీకు తిరిగి వస్తాము."
                 )}
               </p>
-              <Link href="/contact?type=service">
-                <Button size="lg" className="gap-2">
+              <Link href="/contact?type=service" data-testid="link-request-quote">
+                <Button size="lg" className="gap-2" data-testid="button-request-quote">
                   {t("Request a Quote", "కోట్ కోరండి")}
                   <ArrowRight className="h-4 w-4" />
                 </Button>

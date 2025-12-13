@@ -20,8 +20,8 @@ export function DistrictCard({ district }: DistrictCardProps) {
   const { language, t } = useLanguage();
 
   return (
-    <Link href={`/districts/${district.id}`}>
-      <Card className="group overflow-hidden hover-elevate cursor-pointer h-full">
+    <Link href={`/districts/${district.id}`} data-testid={`link-district-${district.id}`}>
+      <Card className="group overflow-hidden hover-elevate cursor-pointer h-full" data-testid={`card-district-${district.id}`}>
         <div className="relative aspect-[4/3] overflow-hidden">
           <img
             src={districtImages[district.id]}

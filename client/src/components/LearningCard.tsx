@@ -22,7 +22,7 @@ export function LearningCard({ resource }: LearningCardProps) {
   const Icon = config.icon;
 
   return (
-    <Card className="h-full hover-elevate">
+    <Card className="h-full hover-elevate" data-testid={`card-resource-${resource.id}`}>
       <CardContent className="p-6">
         <div className="flex items-start gap-4">
           <div className={`p-3 rounded-lg ${config.color} shrink-0`}>
@@ -39,14 +39,14 @@ export function LearningCard({ resource }: LearningCardProps) {
               {language === "te" ? resource.descriptionTelugu : resource.description}
             </p>
             {resource.externalUrl ? (
-              <a href={resource.externalUrl} target="_blank" rel="noopener noreferrer">
-                <Button variant="outline" size="sm" className="gap-2">
+              <a href={resource.externalUrl} target="_blank" rel="noopener noreferrer" data-testid={`link-resource-${resource.id}`}>
+                <Button variant="outline" size="sm" className="gap-2" data-testid={`button-learn-${resource.id}`}>
                   {t("Start Learning", "నేర్చుకోండి")}
                   <ExternalLink className="h-3 w-3" />
                 </Button>
               </a>
             ) : (
-              <Button variant="outline" size="sm">
+              <Button variant="outline" size="sm" data-testid={`button-learn-${resource.id}`}>
                 {t("Learn More", "మరింత తెలుసుకోండి")}
               </Button>
             )}
