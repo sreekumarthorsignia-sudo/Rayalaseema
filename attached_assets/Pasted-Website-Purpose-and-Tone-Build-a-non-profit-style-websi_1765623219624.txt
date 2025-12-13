@@ -1,0 +1,54 @@
+Website Purpose and Tone: Build a non-profit-style website for rayalaseema.info that serves two main audiences: local students/youth and tourists, with an additional section for optional paid tech services. The tone must be informative, respectful, and trust-centric. Use a friendly, encouraging style for education content and a neutral, fact-based style for tourism info. Emphasize the regional identity and cultural pride. Do not use salesy language, ads, or any political content. All student and tourist resources are free; any tech services offered must be clearly labeled paid and optional.
+
+Page Structure: Create the following main pages: Home, Districts, Tourism, Learn, Services, Contact.
+
+Home: Concisely state the mission (free support for Rayalaseema’s youth and visitors), highlight the four districts, and provide quick links to each section. Feature a welcome message about growth, culture, and technology in Rayalaseema.
+
+Districts: This is an index page listing the four districts (Anantapur, Kurnool, Kadapa, Chittoor) with brief intros. Each district name links to its own sub-page.
+
+District Sub-Pages: For each district, present an overview (location, cultural notes), and then split the content into Tourism & Culture. Under Tourism, categorize attractions (e.g., “Temples & Pilgrimage,” “Nature & Adventure,” “Historic Sites”). List major places (e.g., Anantapur: Lepakshi Temple, Gooty Fort; Kurnool: Belum Caves, Yaganti, Horsley Hills; Kadapa: Gandikota Fort, Ameen Peer Dargah, Mylavaram Dam; Chittoor: Tirumala (Tirupati), Horsley Hills, Chandragiri Fort, Talakona Falls). Provide short, factual descriptions and practical info (location, hours, dress code). Include images or maps with alt text. At the bottom, link back to Districts and Home.
+
+Tourism: A general guide page introducing Rayalaseema tourism. Explain themes (e.g. “Spiritual journeys to TTD and Srisailam,” “Adventure in the Nallamala forests,” “Local culture and festivals”), possibly with bulleted itineraries or tips (best times to visit, how to get around). Encourage respectful travel (e.g. temple etiquette). Link to each district’s page for details.
+
+Learn: A free education hub. Organize content into learning paths or sections (e.g., “Coding & Tech Basics,” “Career Skills,” “Digital Literacy,” “Engineering & Science”). Under each, list resources: short tutorials, videos, or articles (you can link out to quality open resources), study plans, and advice. Use simple language and illustrations. Include tips on choosing careers, internships, and soft skills. Emphasize that these are free guidance – no paid courses or promises. Provide Telugu translations or summaries where helpful.
+
+Services: Describe the paid custom offerings (e.g., “Custom Websites & Apps,” “Digital Solutions for Businesses/NGOs”). Use transparent language: explain a bit about what each service entails (e.g. “we build simple React websites or mobile apps”). Indicate that there are costs (or requests for quote) only here. Possibly include sample portfolio links (e.g. personal or volunteer projects) as credibility. Include a clear “Contact us for pricing” call-to-action. No automatic payments or heavy marketing – just a neutral listing.
+
+Contact: A form or email link for inquiries. Encourage students to ask questions or businesses to request quotes. Keep it simple (name, email, message). Provide an official email or form to connect.
+
+Districts & Tourism Details: Ensure each district page clearly distinguishes district-specific info. For example, the Chittoor page emphasizes Tirumala and Pileru, Kurnool focuses on caves and hills, etc. The “Tourism information hierarchy” should highlight (1) Spiritual Sites (TTD Tirupati in Chittoor; Srisailam in Kurnool; Vontimitta in Kadapa; etc.), (2) Heritage & Forts (Lepakshi in Anantapur; Gandikota in Kadapa; Chandragiri in Chittoor), (3) Nature & Adventure (Belum Caves, Horsley Hills, Nallamala forests), and (4) Local Culture (festivals, crafts, cuisine). Use subheadings for these categories. Provide useful details (e.g. opening times, travel tips) in a neutral tone.
+
+React Components & Routing: Architect the site with reusable React components: e.g. a common Header and Footer, a DistrictCard or TourismCard component for attraction listings, a Breadcrumb or navigation menu, etc. Use a router (or Next.js pages) so that URLs reflect structure (e.g. /districts/anantapur). Implement server-side rendering or static generation to ensure fast load and SEO. Keep the design clean and minimal; avoid heavy animations. Prioritize mobile-responsive layouts. Data for districts/attractions can be in JSON or Markdown that the site loads at build time.
+
+Content Tone: Write in a straightforward, helpful voice. For students: supportive and encouraging (“These are resources to help you learn…”). For tourists: descriptive and respectful (“Please cover shoulders in temples”). Always be factual – cite or implicitly trust official facts (but you don’t actually list sources on the UI). Avoid any hint of commercial pressure. Use both Telugu and English phrases naturally (especially in UI labels or side-by-side text) to make local users comfortable.
+
+Monetization Boundaries: Emphasize that all learning and tourism content is free. Only the Services page involves any fee. Therefore, do not include any ads, pop-up banners, affiliate links, or gamified “prompts to buy” anywhere else. If a donation button is used, label it clearly as voluntary support (but it may be omitted if not feasible). Make sure the user always knows when content is free and when a professional service request implies cost.
+
+SEO & Accessibility: Use semantic HTML (<h1>, <p>, <ul>, etc.) for easy crawling. Meta titles/descriptions should include keywords like “Rayalaseema tourism,” “Andhra Pradesh education,” etc. Add descriptive alt text for all images (e.g. “Front view of Tirumala Temple”). Ensure color contrast and readable fonts (for users of all ages). Include site language in <html lang="en"> and <html lang="te"> for Telugu sections. Test keyboard navigation. Finally, optimize performance (compress images, lazy-load large media) so even low-bandwidth users can access content quickly.
+The overall goal is a regional digital backbone: a non-commercial, trusted hub for Rayalaseema’s youth and tourists, built to last for years.
+
+
+
+Product Insights
+
+Information Architecture: Organize the site with clear primary pages: Home, Districts (overview page linking to district sub-pages), Tourism, Learn (education/resources), Services (paid offerings), and Contact. Under Districts, create a page for each district (Anantapur, Kurnool, Kadapa, Chittoor) that highlights that district’s culture, notable towns and temples, and specific tourist spots. The Tourism section can provide general travel guidance (e.g. planning tips, travel etiquette) and link to district pages. The Learn section offers free tech education paths (programming basics, career guidance, skill tutorials), organized by topic and difficulty. Services briefly describes paid custom software offerings (websites, apps, digital solutions) and how to inquire.
+
+User Personas:
+
+Local Student (16–21): Rural or small-town student who wants free, step-by-step guidance on learning tech skills (coding, digital literacy) and clarity on careers/internships. Values easy-to-understand language (Telugu support) and mentorship.
+
+Young Professional (22–30): College graduate or early-career professional from the region seeking skill enhancement, certifications, or job-readiness advice. Prefers concise learning pathways and know-how, no scams.
+
+Tourist (20–60): Domestic (or international) visitor interested in Rayalaseema’s temples, history, or nature. Looks for accurate, respectful info and itineraries by district (e.g. “What to see in Anantapur”). Appreciates images and cultural context, and safe travel tips.
+
+Business Client (25–55): Local entrepreneur or organization (e.g. NGO, small industry) needing a custom website/app. Wants a straightforward description of services, portfolio/examples, transparent pricing model, and trust signals.
+
+Trust-Building Strategies: Emphasize transparency and community focus. Communicate the non-profit/public ethos openly (e.g. “This platform is free and community-driven”). Cite sources or official info for factual content (e.g. tourism facts). Use a respectful, humble tone, avoiding exaggeration or political bias. Highlight that there are “no ads or hidden fees” outside the Services page. Include an “About” blurb or footer note on mission and funding (emphasizing voluntary support via development services only). Ensure user privacy (no tracking pop-ups) and clear contact info. Use local language/tone in Telugu sections to build rapport. Possibly showcase a story or quote from a regional student or traveler (with permission) to show authenticity. Finally, leverage recognizable landmarks and festivals (via images/text) to align with local pride.
+
+Language & Accessibility: Provide content in both Telugu and English, with a toggle or language switch. Use simple language, short paragraphs and lists for readability. Ensure accessibility: semantic HTML (proper headings, ARIA labels), high-contrast text, alt text for all images, and keyboard navigation. This is vital for rural schools (low-end devices) and older adults.
+
+Technical Stack: As a solo/small-team project, choose a React-based framework (e.g. Next.js or Gatsby) hosted on Vercel for SEO-friendly static generation. Create reusable components (Header, Footer, Card, Map, DistrictNav, etc.). Use React Router or Next’s file routing: e.g. /, /districts/, /districts/[districtName], /tourism, /learn, /services, /contact. Pre-render content pages for speed. Optimize performance and mobile-first design (many users on smartphones).
+
+SEO & Content Strategy: Use descriptive titles/URLs (e.g. “rayalaseema.info/tourism/kurnool” with keywords). Write meta descriptions and headings that include district and attraction names. Ensure each page has unique title/description. Provide a sitemap. Use structured data (e.g. schema.org for local business/attractions) if possible. Regularly update content (e.g. event calendars, new guides). Encourage internal linking (e.g. from district page to district pages).
+
+Monetization Boundaries: All core content (learning materials, district guides, tourism info) is completely free. The only paid aspect is the Services page, which should clearly list professional offerings (custom websites, apps, IT consulting). Position these as optional solutions for those who can afford or need them. Avoid any ads, pop-ups, or commissions. Consider a “Hire Us” button linking to a contact form for services. Possibly allow donations via a transparent “Support” link, but this must be optional and clearly separate from services
