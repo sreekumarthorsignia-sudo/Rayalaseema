@@ -6,12 +6,12 @@ import { useLanguage } from "@/lib/language-context";
 import { districts } from "@/lib/data";
 import { ChevronLeft, MapPin } from "lucide-react";
 
-const districtHeroImages: Record<string, string> = {
-  anantapur: "https://images.unsplash.com/photo-1590136299033-83e0b2a7a168?w=1920&q=80",
-  kurnool: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80",
-  kadapa: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=1920&q=80",
-  chittoor: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=1920&q=80",
-};
+function slugify(name: string) {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
 
 export default function DistrictDetail() {
   const { id } = useParams<{ id: string }>();
@@ -47,7 +47,8 @@ export default function DistrictDetail() {
       <section className="relative h-[50vh] min-h-[400px] flex items-end">
         <div className="absolute inset-0">
           <img
-            src={districtHeroImages[district.id]}
+            // Prefer hero image from data; fall back to card image if needed.
+            src={district.heroImageUrl || district.cardImageUrl || ""}
             alt={`${district.name} district landscape`}
             className="w-full h-full object-cover"
           />
@@ -95,15 +96,23 @@ export default function DistrictDetail() {
           {temples.length > 0 && (
             <div className="mb-12">
               <h2 className="font-heading font-bold text-2xl text-foreground mb-6 flex items-center gap-3">
-                <span className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-700 dark:text-amber-400 text-sm font-bold">
+                <span className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary text-sm font-bold">
                   {temples.length}
                 </span>
                 {t("Temples & Pilgrimage", "దేవాలయాలు & తీర్థయాత్ర")}
               </h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {temples.map((attraction, index) => (
-                  <AttractionCard key={index} attraction={attraction} />
-                ))}
+                {temples.map((attraction, index) => {
+                  const slug = slugify(attraction.name);
+                  return (
+                    <Link
+                      key={index}
+                      href={`/districts/${district.id}/attractions/${slug}`}
+                    >
+                      <AttractionCard attraction={attraction} />
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -111,15 +120,23 @@ export default function DistrictDetail() {
           {heritage.length > 0 && (
             <div className="mb-12">
               <h2 className="font-heading font-bold text-2xl text-foreground mb-6 flex items-center gap-3">
-                <span className="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-700 dark:text-orange-400 text-sm font-bold">
+                <span className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center text-secondary-foreground text-sm font-bold">
                   {heritage.length}
                 </span>
                 {t("Historic Sites & Forts", "చారిత్రక ప్రదేశాలు & కోటలు")}
               </h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {heritage.map((attraction, index) => (
-                  <AttractionCard key={index} attraction={attraction} />
-                ))}
+                {heritage.map((attraction, index) => {
+                  const slug = slugify(attraction.name);
+                  return (
+                    <Link
+                      key={index}
+                      href={`/districts/${district.id}/attractions/${slug}`}
+                    >
+                      <AttractionCard attraction={attraction} />
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -127,15 +144,23 @@ export default function DistrictDetail() {
           {nature.length > 0 && (
             <div className="mb-12">
               <h2 className="font-heading font-bold text-2xl text-foreground mb-6 flex items-center gap-3">
-                <span className="w-8 h-8 rounded-lg bg-green-500/10 flex items-center justify-center text-green-700 dark:text-green-400 text-sm font-bold">
+                <span className="w-8 h-8 rounded-lg bg-muted flex items-center justify-center text-muted-foreground text-sm font-bold">
                   {nature.length}
                 </span>
                 {t("Nature & Wildlife", "ప్రకృతి & వన్యప్రాణులు")}
               </h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {nature.map((attraction, index) => (
-                  <AttractionCard key={index} attraction={attraction} />
-                ))}
+                {nature.map((attraction, index) => {
+                  const slug = slugify(attraction.name);
+                  return (
+                    <Link
+                      key={index}
+                      href={`/districts/${district.id}/attractions/${slug}`}
+                    >
+                      <AttractionCard attraction={attraction} />
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           )}
@@ -143,15 +168,23 @@ export default function DistrictDetail() {
           {adventure.length > 0 && (
             <div className="mb-12">
               <h2 className="font-heading font-bold text-2xl text-foreground mb-6 flex items-center gap-3">
-                <span className="w-8 h-8 rounded-lg bg-blue-500/10 flex items-center justify-center text-blue-700 dark:text-blue-400 text-sm font-bold">
+                <span className="w-8 h-8 rounded-lg bg-accent flex items-center justify-center text-accent-foreground text-sm font-bold">
                   {adventure.length}
                 </span>
                 {t("Adventure & Exploration", "సాహసం & అన్వేషణ")}
               </h2>
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {adventure.map((attraction, index) => (
-                  <AttractionCard key={index} attraction={attraction} />
-                ))}
+                {adventure.map((attraction, index) => {
+                  const slug = slugify(attraction.name);
+                  return (
+                    <Link
+                      key={index}
+                      href={`/districts/${district.id}/attractions/${slug}`}
+                    >
+                      <AttractionCard attraction={attraction} />
+                    </Link>
+                  );
+                })}
               </div>
             </div>
           )}

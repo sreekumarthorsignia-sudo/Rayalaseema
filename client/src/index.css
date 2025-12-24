@@ -2,47 +2,59 @@
 @tailwind components;
 @tailwind utilities;
 
-/* LIGHT MODE */
+/* LIGHT MODE – warm, earthy, non‑profit style */
 :root {
-  --button-outline: rgba(0,0,0, .10);
-  --badge-outline: rgba(0,0,0, .05);
-  --opaque-button-border-intensity: -8;
-  --elevate-1: rgba(0,0,0, .03);
-  --elevate-2: rgba(0,0,0, .08);
-  --background: 30 4% 98%;
-  --foreground: 30 8% 12%;
-  --border: 30 6% 88%;
-  --card: 30 5% 96%;
-  --card-foreground: 30 8% 14%;
-  --card-border: 30 6% 92%;
-  --sidebar: 30 5% 94%;
-  --sidebar-foreground: 30 8% 16%;
-  --sidebar-border: 30 6% 90%;
-  --sidebar-primary: 18 85% 42%;
-  --sidebar-primary-foreground: 18 95% 98%;
-  --sidebar-accent: 30 8% 88%;
-  --sidebar-accent-foreground: 30 12% 22%;
-  --sidebar-ring: 18 75% 52%;
-  --popover: 30 6% 92%;
-  --popover-foreground: 30 10% 18%;
-  --popover-border: 30 7% 88%;
-  --primary: 18 85% 42%;
-  --primary-foreground: 18 95% 98%;
-  --secondary: 30 10% 86%;
-  --secondary-foreground: 30 12% 24%;
-  --muted: 30 8% 90%;
-  --muted-foreground: 30 10% 32%;
-  --accent: 35 12% 88%;
-  --accent-foreground: 35 14% 26%;
-  --destructive: 0 72% 48%;
-  --destructive-foreground: 0 85% 97%;
-  --input: 30 12% 72%;
-  --ring: 18 75% 52%;
-  --chart-1: 18 75% 38%;
-  --chart-2: 35 65% 42%;
-  --chart-3: 8 70% 45%;
-  --chart-4: 25 60% 40%;
-  --chart-5: 15 68% 44%;
+  --button-outline: rgba(0,0,0,.08);
+  --badge-outline: rgba(0,0,0,.04);
+  --opaque-button-border-intensity: -10;
+  --elevate-1: rgba(0,0,0,.03);
+  --elevate-2: rgba(0,0,0,.07);
+
+  /* Base surface tones – warm parchment + sandstone */
+  --background: 38 42% 97%;
+  --foreground: 26 30% 16%;
+  --border: 32 28% 86%;
+  --card: 38 40% 96%;
+  --card-foreground: 26 32% 18%;
+  --card-border: 33 30% 88%;
+
+  /* Sidebar / navigation shell */
+  --sidebar: 35 36% 96%;
+  --sidebar-foreground: 26 32% 18%;
+  --sidebar-border: 32 28% 86%;
+  --sidebar-primary: 18 70% 42%;          /* Terracotta */
+  --sidebar-primary-foreground: 18 96% 98%;
+  --sidebar-accent: 42 52% 90%;           /* Soft golden accent */
+  --sidebar-accent-foreground: 26 34% 22%;
+  --sidebar-ring: 18 70% 40%;
+
+  /* Popovers / menus */
+  --popover: 38 42% 97%;
+  --popover-foreground: 26 30% 16%;
+  --popover-border: 33 30% 88%;
+
+  /* Brand + accents */
+  --primary: 18 70% 42%;                  /* Terracotta */
+  --primary-foreground: 18 96% 98%;
+  --secondary: 32 30% 90%;                /* Sandstone */
+  --secondary-foreground: 26 34% 20%;
+  --muted: 38 26% 92%;                    /* Soft neutral */
+  --muted-foreground: 26 18% 38%;
+  --accent: 42 52% 90%;                   /* Warm sunlight */
+  --accent-foreground: 26 32% 22%;
+
+  /* States */
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 90% 98%;
+  --input: 30 20% 80%;
+  --ring: 18 70% 42%;
+
+  /* Charts – variations of the warm palette */
+  --chart-1: 18 70% 42%;
+  --chart-2: 28 60% 48%;
+  --chart-3: 14 55% 44%;
+  --chart-4: 36 50% 50%;
+  --chart-5: 22 62% 46%;
   --font-sans: Open Sans, sans-serif;
   --font-serif: Georgia, serif;
   --font-mono: Menlo, monospace;

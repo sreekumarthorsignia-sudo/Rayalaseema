@@ -10,6 +10,7 @@ import { Footer } from "@/components/Footer";
 import Home from "@/pages/Home";
 import Districts from "@/pages/Districts";
 import DistrictDetail from "@/pages/DistrictDetail";
+import TempleDetail from "@/pages/TempleDetail";
 import Tourism from "@/pages/Tourism";
 import Learn from "@/pages/Learn";
 import Services from "@/pages/Services";
@@ -22,6 +23,10 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/districts" component={Districts} />
       <Route path="/districts/:id" component={DistrictDetail} />
+      <Route
+        path="/districts/:districtId/attractions/:slug"
+        component={TempleDetail}
+      />
       <Route path="/tourism" component={Tourism} />
       <Route path="/learn" component={Learn} />
       <Route path="/services" component={Services} />

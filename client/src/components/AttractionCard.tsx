@@ -9,10 +9,30 @@ interface AttractionCardProps {
 }
 
 const categoryConfig = {
-  temples: { label: "Temples", labelTe: "దేవాలయాలు", icon: Landmark, color: "bg-amber-500/10 text-amber-700 dark:text-amber-400" },
-  heritage: { label: "Heritage", labelTe: "వారసత్వం", icon: MapPin, color: "bg-orange-500/10 text-orange-700 dark:text-orange-400" },
-  nature: { label: "Nature", labelTe: "ప్రకృతి", icon: Trees, color: "bg-green-500/10 text-green-700 dark:text-green-400" },
-  adventure: { label: "Adventure", labelTe: "సాహసం", icon: Mountain, color: "bg-blue-500/10 text-blue-700 dark:text-blue-400" },
+  temples: {
+    label: "Temples",
+    labelTe: "దేవాలయాలు",
+    icon: Landmark,
+    color: "bg-primary/10 text-primary"
+  },
+  heritage: {
+    label: "Heritage",
+    labelTe: "వారసత్వం",
+    icon: MapPin,
+    color: "bg-secondary text-secondary-foreground"
+  },
+  nature: {
+    label: "Nature",
+    labelTe: "ప్రకృతి",
+    icon: Trees,
+    color: "bg-muted text-muted-foreground"
+  },
+  adventure: {
+    label: "Adventure",
+    labelTe: "సాహసం",
+    icon: Mountain,
+    color: "bg-accent text-accent-foreground"
+  },
 };
 
 export function AttractionCard({ attraction }: AttractionCardProps) {
@@ -22,7 +42,10 @@ export function AttractionCard({ attraction }: AttractionCardProps) {
   const testId = attraction.name.toLowerCase().replace(/\s+/g, '-');
 
   return (
-    <Card className="h-full hover-elevate" data-testid={`card-attraction-${testId}`}>
+    <Card
+      className="h-full hover-elevate cursor-pointer"
+      data-testid={`card-attraction-${testId}`}
+    >
       <CardContent className="p-5">
         <div className="flex items-start gap-4">
           <div className={`p-3 rounded-lg ${config.color} shrink-0`}>
@@ -37,7 +60,7 @@ export function AttractionCard({ attraction }: AttractionCardProps) {
             <h3 className="font-heading font-semibold text-foreground mb-1">
               {language === "te" ? attraction.nameTelugu : attraction.name}
             </h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
+            <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
               {attraction.description}
             </p>
           </div>

@@ -9,22 +9,21 @@ interface DistrictCardProps {
   district: District;
 }
 
-const districtImages: Record<string, string> = {
-  anantapur: "https://images.unsplash.com/photo-1590136299033-83e0b2a7a168?w=600&q=80",
-  kurnool: "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80",
-  kadapa: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&q=80",
-  chittoor: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=600&q=80",
-};
-
 export function DistrictCard({ district }: DistrictCardProps) {
   const { language, t } = useLanguage();
+
+  // Allow the data layer to control which image is used for each district,
+  // so you can plug in Pinterest image URLs directly in `lib/data.ts`.
+  const fallbackImage =
+    "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=800&q=80";
+  const imageSrc = district.cardImageUrl || fallbackImage;
 
   return (
     <Link href={`/districts/${district.id}`} data-testid={`link-district-${district.id}`}>
       <Card className="group overflow-hidden hover-elevate cursor-pointer h-full" data-testid={`card-district-${district.id}`}>
         <div className="relative aspect-[4/3] overflow-hidden">
           <img
-            src={districtImages[district.id]}
+            src={imageSrc}
             alt={`${district.name} district landscape`}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
           />

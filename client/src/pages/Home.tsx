@@ -15,6 +15,8 @@ export default function Home() {
       <section className="relative min-h-[70vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
           <img
+            // TODO: Replace this with a Pinterest image URL that clearly shows
+            // Rayalaseema temples / landscapes (e.g., Lepakshi or Gandikota).
             src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?w=1920&q=80"
             alt="Rayalaseema landscape with temple architecture"
             className="w-full h-full object-cover"
@@ -161,6 +163,8 @@ export default function Home() {
             
             <div className="relative">
               <img
+                // TODO: Swap in a Pinterest image from a local college or
+                // learning scene from the Rayalaseema region.
                 src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&q=80"
                 alt="Students learning together"
                 className="rounded-lg shadow-xl w-full"

@@ -10,10 +10,30 @@ interface LearningCardProps {
 }
 
 const categoryConfig = {
-  coding: { label: "Coding & Tech", labelTe: "కోడింగ్ & టెక్", icon: Code, color: "bg-violet-500/10 text-violet-700 dark:text-violet-400" },
-  career: { label: "Career Skills", labelTe: "కెరీర్ నైపుణ్యాలు", icon: Briefcase, color: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400" },
-  digital: { label: "Digital Literacy", labelTe: "డిజిటల్ అక్షరాస్యత", icon: Monitor, color: "bg-sky-500/10 text-sky-700 dark:text-sky-400" },
-  science: { label: "Science", labelTe: "సైన్స్", icon: Beaker, color: "bg-rose-500/10 text-rose-700 dark:text-rose-400" },
+  coding: {
+    label: "Coding & Tech",
+    labelTe: "కోడింగ్ & టెక్",
+    icon: Code,
+    color: "bg-primary/10 text-primary"
+  },
+  career: {
+    label: "Career Skills",
+    labelTe: "కెరీర్ నైపుణ్యాలు",
+    icon: Briefcase,
+    color: "bg-secondary text-secondary-foreground"
+  },
+  digital: {
+    label: "Digital Literacy",
+    labelTe: "డిజిటల్ అక్షరాస్యత",
+    icon: Monitor,
+    color: "bg-muted text-muted-foreground"
+  },
+  science: {
+    label: "Science",
+    labelTe: "సైన్స్",
+    icon: Beaker,
+    color: "bg-accent text-accent-foreground"
+  },
 };
 
 export function LearningCard({ resource }: LearningCardProps) {

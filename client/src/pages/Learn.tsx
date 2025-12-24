@@ -30,7 +30,7 @@ export default function Learn() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
             <div className="flex items-center gap-2 mb-4">
-              <Badge className="bg-green-500/10 text-green-700 dark:text-green-400 border-green-500/20">
+              <Badge className="bg-primary/10 text-primary border-primary/20">
                 <Heart className="h-3 w-3 mr-1" />
                 {t("100% Free", "100% ఉచితం")}
               </Badge>

@@ -16,7 +16,7 @@ export default function Services() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
             <div className="flex items-center gap-2 mb-4">
-              <Badge variant="outline" className="border-amber-500/30 text-amber-700 dark:text-amber-400">
+              <Badge variant="outline" className="border-primary/30 text-primary">
                 <Briefcase className="h-3 w-3 mr-1" />
                 {t("Paid Services", "చెల్లింపు సేవలు")}
               </Badge>
@@ -34,7 +34,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="py-4 bg-amber-50 dark:bg-amber-950/20 border-y border-amber-200/50 dark:border-amber-800/30">
+      <section className="py-4 bg-accent border-y border-accent/40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center gap-3 text-sm">
             <AlertCircle className="h-4 w-4 text-amber-600 dark:text-amber-400 shrink-0" />

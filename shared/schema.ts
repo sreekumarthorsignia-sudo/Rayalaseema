@@ -28,7 +28,14 @@ export type ContactInquiry = typeof contactInquiries.$inferSelect;
 export interface Attraction {
   name: string;
   nameTelugu: string;
+  /** Short one-line description used in cards */
   description: string;
+  /** Optional detailed info shown when user opens the temple dialog */
+  longDescription?: string;
+  location?: string;
+  visitingHours?: string;
+  bestTimeToVisit?: string;
+  tips?: string;
   category: "temples" | "heritage" | "nature" | "adventure";
 }
 
@@ -40,6 +47,12 @@ export interface District {
   taglineTelugu: string;
   description: string;
   descriptionTelugu: string;
+  /**
+   * Image URLs intentionally kept as plain strings so you can
+   * plug in your own Pinterest image links for each place.
+   */
+  heroImageUrl?: string;
+  cardImageUrl?: string;
   attractions: Attraction[];
 }
 

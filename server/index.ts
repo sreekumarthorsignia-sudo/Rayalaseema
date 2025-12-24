@@ -6,16 +6,12 @@ import { createServer } from "http";
 const app = express();
 const httpServer = createServer(app);
 
-declare module "http" {
-  interface IncomingMessage {
-    rawBody: unknown;
-  }
-}
-
 app.use(
   express.json({
     verify: (req, _res, buf) => {
-      req.rawBody = buf;
+      // Attach the raw body for handlers that need it, without
+      // relying on Node's built-in HTTP type declarations.
+      (req as any).rawBody = buf;
     },
   }),
 );
@@ -85,14 +81,10 @@ app.use((req, res, next) => {
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
   const port = parseInt(process.env.PORT || "5000", 10);
-  httpServer.listen(
-    {
-      port,
-      host: "0.0.0.0",
-      reusePort: true,
-    },
-    () => {
-      log(`serving on port ${port}`);
-    },
-  );
+
+  // Windows environments don't support the `reusePort` option on listen,
+  // so we keep the configuration simple and portable.
+  httpServer.listen(port, "0.0.0.0", () => {
+    log(`serving on port ${port}`);
+  });
 })();
